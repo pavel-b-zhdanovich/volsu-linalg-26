@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.function.Function;
 import java.util.function.IntFunction;
 
-public class VectorSpace<T extends IField<T>> {
+public class VectorSpace<T extends IField<T>> implements Cloneable {
 	protected ArrayList<T> components;
 	private Integer dimension=1;
 
@@ -238,7 +238,11 @@ public static <T extends IField<T> & Comparable<T>> boolean isNonNegative(Vector
 //			}
 	
 	
-		//TODO клонирование
+	/** Черников Андрей. Копирует вектор в отдельный список координат. */
+	@Override
+	public VectorSpace<T> clone() {
+		return buildVector(this::getAt);
+	}
 	
 	
 	//TODO Найти первую ненулевую координату вектора, начиная с номера i
