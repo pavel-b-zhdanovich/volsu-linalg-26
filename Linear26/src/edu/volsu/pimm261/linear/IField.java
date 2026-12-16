@@ -15,10 +15,8 @@ public interface IField<T> {
 	default T diff(IField<T> that) {
 		return this.add(that.getOpposite());
 	}
-	
+
 	default T div (IField<T> that) {
 		return this.mult(that.getInverse());
 	}
 }
-
-
