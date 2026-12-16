@@ -120,7 +120,7 @@ public class VectorSpace<T extends IField<T>> {
             this.components.add(parser.apply(parts[i]));
         }
     }
-
+    //Кравченко
     public String toString() {
         return this.components.stream()
             .map(String::valueOf)
