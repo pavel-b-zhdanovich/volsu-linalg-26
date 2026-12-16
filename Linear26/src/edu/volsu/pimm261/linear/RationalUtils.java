@@ -135,13 +135,35 @@ public static Rational getRandom(Integer a, Integer b, Integer den_digits) {
 		}
 		return result;
 	}
-
+	//Кравченко
 	public static Rational min(Rational [] arr) {
-		return null; //TODO наименьший элемент массива
+		if (arr == null || arr.length == 0) {
+			throw new IllegalArgumentException("empty array");
+		}
+		Rational result = arr[0];
+		for (int i = 1; i < arr.length; i++) {
+			Rational current = arr[i];
+			if ((long) current.getNumerator() * result.getDenominator()
+					< (long) result.getNumerator() * current.getDenominator()) {
+				result = current;
+			}
+		}
+		return result;
 	}
-
+	//Кравченко
 	public static Rational max(Rational [] arr) {
-		return null; //TODO наибольшие элемент массива
+		if (arr == null || arr.length == 0) {
+			throw new IllegalArgumentException("empty array");
+		}
+		Rational result = arr[0];
+		for (int i = 1; i < arr.length; i++) {
+			Rational current = arr[i];
+			if ((long) current.getNumerator() * result.getDenominator()
+					> (long) result.getNumerator() * current.getDenominator()) {
+				result = current;
+			}
+		}
+		return result;
 	}
 
 	public static Rational avg(Rational [] arr) {

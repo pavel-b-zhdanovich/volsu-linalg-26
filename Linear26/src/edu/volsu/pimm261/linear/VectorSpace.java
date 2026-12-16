@@ -122,12 +122,9 @@ public class VectorSpace<T extends IField<T>> {
     }
 
     public String toString() {
-        String st="";
-        int d = dimension-1;
-        for (int i = 0; i < d; i++) {
-            st=st+this.components.get(i)+", ";
-        }
-        return st+this.components.get(d);
+        return this.components.stream()
+            .map(String::valueOf)
+            .collect(java.util.stream.Collectors.joining(", "));
     }
 
     public static <T extends IField<T> & Comparable<T>> T scalarProduct(VectorSpace<T> v1, VectorSpace<T> v2){
