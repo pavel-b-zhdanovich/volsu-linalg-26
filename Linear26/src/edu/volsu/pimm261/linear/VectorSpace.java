@@ -84,9 +84,13 @@ public class VectorSpace<T extends IField<T>> implements Cloneable{
 	
 	//TASK Штиглец Андрей
 	public VectorSpace<T> getOpposite1() {
-		ArrayList<T> arr = new ArrayList<T>(dimension);
-		for (int i = 0; i < dimension; i++) 
-			arr.add(this.getAt(i).getOpposite());
+	// ArrayList<T> arr = new ArrayList<T>(dimension);
+	//	for (int i = 0; i < dimension; i++) 
+	//		arr.add(this.getAt(i).getOpposite());
+	ArrayList<T> arr = IntStream.range(0, dimension)
+            .mapToObj(i -> this.getAt(i).getOpposite())
+            .collect(Collectors.toCollection(ArrayList::new));
+		
 		return new VectorSpace<T>(arr);
 	}
 	
