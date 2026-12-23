@@ -1,8 +1,10 @@
 package src.edu.volsu.pimm261.linear;
 
 import java.util.ArrayList;
+import java.util.OptionalInt;
 import java.util.function.Function;
 import java.util.function.IntFunction;
+import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
@@ -194,12 +196,12 @@ public VectorSpace<T> clone() {
 	//TODO Найти первую ненулевую координату вектора, начиная с номера i
 	//Горох Алексей
 	public Integer firstNotZeroCoordSinceNumberI(int i){
-		if (i < 0) i = 0;                      // координаты нумеруются с 0
-		for (int k = i; k < dimension; k++) {  // k — индекс с 0
-			if (this.getAt(k).isZero())
-				return k;                  // вернуть номер с 0
-		}
-		return -1;
+		if (i < 0) i = 0;
+		if (i > this.dimension) System.err.println("out of range");
+		OptionalInt result = IntStream.range(i, this.dimension).filter(d -> this.getAt(d).isZero()).findFirst();
+		if (result.isPresent()) 
+            return result.getAsInt();
+		return -1;	
 	}
 
 		//TODO Проверка двух векторов на равенство - сделан
